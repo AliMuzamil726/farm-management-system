@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background:#f8fafc; color:#0f172a; font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif; }
+input,select,textarea { outline:none; }
+input:focus,select:focus,textarea:focus { border-color:#0f766e !important; box-shadow:0 0 0 3px rgba(15,118,110,.12); }
