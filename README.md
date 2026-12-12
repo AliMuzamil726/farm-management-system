@@ -2,6 +2,22 @@
 
 A full-stack farm management app for Pakistani agriculture: farmers, fields, crops, expenses and harvest records, with automatic revenue calculation and profit/loss per field.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React + Vite + Tailwind UI<br/>Dashboard / Farmers / Fields<br/>Crops / Expenses / Harvests] -->|REST /api + JWT Bearer| API[FastAPI backend<br/>Pydantic validation]
+    API --> AUTH[Auth<br/>PBKDF2 hashing, HS256 JWT]
+    API --> DB[(SQLite<br/>auto-created + seeded)]
+    API --> CALC[Harvest revenue<br/>auto-calculated]
+    API --> REPORT[Field profit report<br/>GET /api/reports/field-profit<br/>profit/loss, yield, per-acre]
+    API -->|counts, totals, breakdowns| UI
+```
+
+Every API route except `/api/health` and `/api/auth/login` requires a JWT
+Bearer token. Farmer phone numbers are unique (`409` on duplicate), lists
+are paginated, and farmers can be exported as CSV.
+
 ## Login
 
 - Username: `admin`
@@ -125,3 +141,4 @@ farm-management-system/
 ```
 
 To reset the data, stop the backend and delete `backend/farm.db`; it will be recreated with seed data (and the admin user) on the next start.
+
