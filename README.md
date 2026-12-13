@@ -1,5 +1,7 @@
 # Farm Management System
 
+[![CI](https://github.com/AliMuzamil726/farm-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/AliMuzamil726/farm-management-system/actions/workflows/ci.yml)
+
 A full-stack farm management app for Pakistani agriculture: farmers, fields, crops, expenses and harvest records, with automatic revenue calculation and profit/loss per field.
 
 ## Architecture
