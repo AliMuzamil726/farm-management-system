@@ -4,6 +4,22 @@
 
 A full-stack farm management app for Pakistani agriculture: farmers, fields, crops, expenses and harvest records, with automatic revenue calculation and profit/loss per field.
 
+![Farm Management System dashboard](https://raw.githubusercontent.com/AliMuzamil726/portfolio/main/assets/farm-management-system.png)
+
+## Demo & proof
+
+- **Try it locally:** double-click `START_FARM_MANAGEMENT_SYSTEM.bat`
+  (Windows) — it sets up the environment, starts backend + frontend and opens
+  the app. Sign in with the seeded demo admin login below; farmers, fields,
+  crops, expenses and harvests are seeded sample data, created automatically
+  on first run.
+- **Verified by CI:** the badge above runs on every push — backend
+  `pytest` suite (9 API tests: auth, dashboard, harvest revenue + profit
+  workflow, validation, pagination/search/sort, CSV export) plus a
+  production frontend build.
+- No hosted live demo yet; the screenshot above is the real dashboard from
+  the seeded demo data.
+
 ## Architecture
 
 ```mermaid
