@@ -18,7 +18,11 @@ A full-stack farm management app for Pakistani agriculture: farmers, fields, cro
   workflow, validation, pagination/search/sort, CSV export) plus a
   production frontend build.
 - No hosted live demo yet; the screenshot above is the real dashboard from
-  the seeded demo data.
+  the seeded demo data. The repo is deploy-ready as one service:
+  `render.yaml` (Render Blueprint) builds the frontend and FastAPI serves
+  it together with `/api` — Render → New → Blueprint → select this repo.
+  SQLite on an ephemeral disk resets on restart, so that setup is a
+  seeded demo, not production storage.
 
 ## Architecture
 

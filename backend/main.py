@@ -843,6 +843,30 @@ def field_profit():
     }
 
 
+
+# --- Hosted demo: serve the built frontend from this same service -----------
+# When frontend/dist exists (production build), FastAPI serves it so the whole
+# app runs as ONE service (e.g. Render) with no CORS/proxy setup: the frontend
+# already calls relative /api/... paths. Locally (no dist) nothing changes and
+# the Vite dev server + proxy are used as before. See render.yaml.
+_FRONTEND_DIST = os.path.join(os.path.dirname(BASE_DIR), "frontend", "dist")
+if os.path.isdir(_FRONTEND_DIST):
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+
+    _assets_dir = os.path.join(_FRONTEND_DIST, "assets")
+    if os.path.isdir(_assets_dir):
+        app.mount("/assets", StaticFiles(directory=_assets_dir), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def _spa_fallback(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = os.path.normpath(os.path.join(_FRONTEND_DIST, full_path))
+        if full_path and candidate.startswith(_FRONTEND_DIST) and os.path.isfile(candidate):
+            return FileResponse(candidate)
+        return FileResponse(os.path.join(_FRONTEND_DIST, "index.html"))
+
 if __name__ == "__main__":
     import uvicorn
 

@@ -1,0 +1,20 @@
+# Render Blueprint — one-service hosted demo for Farm Management System.
+# Deploy: Render dashboard -> New -> Blueprint -> select this repo.
+# The build compiles the React frontend; FastAPI then serves frontend/dist
+# and the /api routes from the same service (see backend/main.py).
+# Note: SQLite on a free/ephemeral disk resets on redeploy/restart, which is
+# fine for a seeded demo (sample data is recreated on first run) but not for
+# real production data.
+services:
+  - type: web
+    name: farm-management-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm ci && npm run build
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: JWT_SECRET
+        generateValue: true
